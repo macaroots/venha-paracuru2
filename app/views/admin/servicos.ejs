@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Venha para Paracuru</title>
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="/">Venha para Paracuru</a>
+            <a href="/descubra-mais.html">Descubra Mais</a>
+            <a href="/menu.html">Menu</a>
+            <div>
+                <span>Admin</span>
+                <a href="/admin/servicos.html">Serviços</a>
+            </div>
+        </nav>
+    </header>
+    <main>
+        <h2>Serviços</h2>
+        <form method="post" action="/admin/servicos">
+            <label>
+                <span>Nome</span>
+                <input type="text" name="nome">
+            </label>
+            <label>
+                <span>Preço</span>
+                <input type="number" name="preco">
+            </label>
+            <label>
+                <span>Descrição</span>
+                <textarea name="descricao" rows="10" cols="50"></textarea>
+            </label>
+            <label>
+                <span>Imagem</span>
+                <input type="file" name="imagem">
+            </label>
+            <button>Ok</button>
+        </form>
+
+        <table>
+            <tr>
+                <th>ID</th>
+                <th>Nome</th>
+                <th>Preço</th>
+                <th>Ações</th>
+            </tr>
+<% for (servico of servicos) { %>
+            <tr>
+                <td><%= servico.id %></td>
+                <td><%= servico.nome %></td>
+                <td><%= servico.preco %></td>
+                <td>
+                    <button>Editar</button>
+                    <button>Apagar</button>
+                </td>
+            </tr>
+<% } %>
+        </table>
+    </main>
+    <footer>
+        Copyright 2021 Renato
+    </footer>
+</body>
+</html>

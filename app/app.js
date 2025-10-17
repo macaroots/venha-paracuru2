@@ -1,12 +1,22 @@
-const http = require('http');
+const express = require('express');
+const IndexController = require('./controllers/IndexController');
+const ServicosController = require('./controllers/ServicosController');
+const ServicosRepositoryList = require('./lib/ServicosRepositoryList');
+const app = express()
+const port = 3000
 
-const PORT = 3000;
-const server = http.createServer((req, res) => {
-    const url = req.url;
-    res.writeHead(200, {'Content-Type': 'text/plain'});
-    res.end('Hello, ' + url + '!\n');
-});
+app.use(express.static('public'));
+app.use(express.urlencoded({ extended: true }));
+app.set('view engine', 'ejs');
 
-server.listen(PORT, () => {
-    console.log(`Server listening on port ${PORT}`);
+const servicosRepository = new ServicosRepositoryList();
+
+const indexController = new IndexController();
+const servicosController = new ServicosController(servicosRepository);
+
+app.use('/', indexController.getRouter());
+app.use('/', servicosController.getRouter());
+
+app.listen(port, () => {
+    console.log(`Example app listening on port ${port}`)
 });
